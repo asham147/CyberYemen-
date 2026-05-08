@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-neon-green: var(--neon-accent);
+  --color-neon-red: var(--neon-danger);
+  --color-dark-bg: var(--bg-color);
+  --color-card-bg: var(--card-color);
+  --color-panel: var(--panel-color);
+  --color-border-dim: var(--border-color);
+  --color-text-main: var(--text-color);
+  --color-text-dim: var(--text-muted);
+  
+  --font-mono: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  --font-sans: 'Cairo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --neon-accent: #059669;
+  --neon-danger: #dc2626;
+  --bg-color: #f1f5f9;
+  --card-color: rgba(255, 255, 255, 0.8);
+  --panel-color: #ffffff;
+  --border-color: #cbd5e1;
+  --text-color: #0f172a;
+  --text-muted: #64748b;
+}
+
+.dark {
+  color-scheme: dark;
+  --neon-accent: #00ff41;
+  --neon-danger: #ff003c;
+  --bg-color: #05070a;
+  --card-color: rgba(13, 17, 23, 0.7);
+  --panel-color: #0d1117;
+  --border-color: #30363d;
+  --text-color: #e6edf3;
+  --text-muted: #8b949e;
+}
+
+body {
+  @apply text-text-main font-sans transition-colors duration-300;
+  background-color: var(--bg-color);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--bg-color) 96%, var(--neon-accent) 4%) 0%, var(--bg-color) 100%);
+  background-attachment: fixed;
+}
+
+::selection {
+  @apply bg-[#00ff41]/15 text-[#00ff41];
+}
+
+/* Custom scrollbar for terminal feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-dim);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-green);
+}
+
+.glitch-hover:hover {
+  animation: glitch-skew 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(0deg); }
+  20% { transform: skew(-2deg); }
+  40% { transform: skew(2deg); }
+  60% { transform: skew(-1deg); }
+  80% { transform: skew(1deg); }
+  100% { transform: skew(0deg); }
+}
+
+.dashboard-card {
+  @apply bg-card-bg border border-border-dim rounded p-4;
+}
+
